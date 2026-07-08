@@ -9,12 +9,13 @@ import IDLE_page_4 from "./component/IDLE_page_4";
 import BOARD_page from "./component/BOARD_page";
 import SELECT_page from "./component/SELECT_page";
 
-function App({match}){
+function App(){
     //5분 타이머
     const Ref = useRef(null);
     const[text, setText] = useState('');
     const [timer, setTimer] = useState();
 
+    // 타이머 시간 반환
     const getTimeRemaining = (e) => {
         const total = Date.parse(e) - Date.parse(new Date());
         const seconds =Math.floor((total / 1000) % 60);
@@ -23,14 +24,11 @@ function App({match}){
             total, minutes, seconds
         };
     }
-
+    //타이머 계속 set시킴
     const startTimer = (e) => {
         setText("start");
         let { total, minutes, seconds } = getTimeRemaining(e);
         if (total >= 0) {
-            // update the timer
-            // check if less than 10 then we need to
-            // add '0' at the beginning of the variable
             setTimer(
                 (minutes > 9 ? minutes : '0' + minutes) + ':'
                 + (seconds > 9 ? seconds : '0' + seconds)
@@ -79,30 +77,31 @@ function App({match}){
     const Page = ['/', '/page4', '/page5'];
     const [num, setNum] = useState(0);
 
+    //랜덤 함수 생성 -> 중복되는 문제
     const getRandomInt = (max) => {
         return Math.floor(Math.random() * max);
     }
 
+    //계속 변환되는 타이머의 정보를 받아와서 랜덤으로 IDLE 페이지 이동
     useEffect((e) => {
-            if (timer === '00:00') {
-                const num_ = getRandomInt(3);
-                setNum(num_);
-                navigate(Page[num_]);
-                console.log('change page' + num_);
-            }
+        if (timer === '00:00') {
+            const num_ = getRandomInt(3);
+            setNum(num_);
+            navigate(Page[num_]);
+            console.log('change page' + num_);
+        }
     }, [timer]);
 
     return(
         <div>
             <div onClick={TimerReset} style={{fontSize : '3rem'}}>
                 <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
-
-                <div style={{backgroundColor : 'black', fontSize : '3rem',
-                    fontFamily: 'yg-jalnan', color : 'white'}}>
-                    {timer}
-                    <br/>
-                    {text}
-                </div>
+                {/*<div style={{backgroundColor : 'black', fontSize : '3rem',*/}
+                {/*    fontFamily: 'yg-jalnan', color : 'white'}}>*/}
+                {/*    {timer}*/}
+                {/*    <br/>*/}
+                {/*    {text}*/}
+                {/*</div>*/}
                 <Routes>
                     <Route path='/' element={<IDLE_page_3/>} />
                     <Route path='/page4' element={<IDLE_page_4/>}/>

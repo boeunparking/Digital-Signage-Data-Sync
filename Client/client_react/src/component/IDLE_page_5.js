@@ -10,7 +10,8 @@ import {Link} from "react-router-dom";
 function IDLE_page_5() {
     const addr = "ws://localhost:5000";
     const [outputs, setOutputs] = useState([]);
-    const [img, setImg] = useState([0, 1, 2]);
+    const [img, setImg] = useState([]);
+    const [len, setIen] = useState('');
     const [socketConnected, setSocketConnected] = useState(false);
 
     let ws = useRef(null);
@@ -45,7 +46,6 @@ function IDLE_page_5() {
                 setImg[0] = data[0];
                 setImg[1] = data[1];
                 setImg[2] = data[2];
-
                 setOutputs((prevItems) => data);
             };
         };
@@ -53,7 +53,6 @@ function IDLE_page_5() {
     useEffect(() => {
         connectServer();
     });
-
 
     const SampleNextArrow = (props) => {
         const { className, style, onClick } = props;
@@ -90,16 +89,16 @@ function IDLE_page_5() {
     return (
         <div>
             <Slider {...settings}>
-                <img src={setImg[0]}/>
-                <img src={setImg[1]}/>
-                <img src={setImg[2]}/>
+                {img.map((len) => {
+                    return (
+                        <iframe src={setImg[len]} width="100%" height="100%" />
+                    )})}
             </Slider>
             <div className="buttonDiv">
                 <div><Link to='/select' style={{color : 'white', textDecoration: 'none'}}>작품 선택</Link></div>
                 <p></p>
                 <div><Link to='/board' style={{color : 'white', textDecoration: 'none'}}>게시판</Link></div>
             </div>
-
         </div>
     );
 }

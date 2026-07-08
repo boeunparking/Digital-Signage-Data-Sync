@@ -9,12 +9,13 @@ import {Link, Route, Routes} from "react-router-dom";
 function IDLE_page_3() {
     const addr = "ws://localhost:5000";
     const [outputs, setOutputs] = useState([]);
-    const [img, setImg] = useState([0, 1, 2]);
+    const [img, setImg] = useState([]);
+    const [len, setIen] = useState('');
     const [socketConnected, setSocketConnected] = useState(false);
 
     let ws = useRef(null);
 
-    const connectServer = () => {
+    const connectServer= () => {
         if(!ws.current){
             ws.current = new WebSocket(addr);
             ws.current.onopen = () => {
@@ -40,11 +41,12 @@ function IDLE_page_3() {
             ws.current.onmessage = (evt) => {
                 // server에서 보낸 데이터
                 const data = JSON.parse(evt.data);
+                const numbers = data.length;
+                setIen(numbers);
                 console.log(data);
-                setImg[0] = data[0];
-                setImg[1] = data[1];
-                setImg[2] = data[2];
-
+                {data?.map((data) => {
+                    setImg[numbers] = data[numbers];
+                });}
                 setOutputs((prevItems) => data);
             };
         };
@@ -63,23 +65,10 @@ function IDLE_page_3() {
         <div>
             <Header/>
             <Slider {...settings}>
-                <div>
-                    <img src={setImg[0]}/>
-                    {/*<iframe src={setImg[0]} frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen/>*/}
-                    <div className="button_div">
-                        {/*<button id="skipButton">Skip</button>*/}
-                        {/*<div></div>*/}
-                        {/*<button id="qrButton">상세보기</button>*/}
-                    </div>
-                </div>
-                <div>
-                    <img src={setImg[1]}/>
-                    {/*<iframe src={setImg[1]} frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen/>*/}
-                </div>
-                <div>
-                    <img src={setImg[2]}/>
-                    {/*<iframe src={setImg[2]} frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen/>*/}
-                </div>
+                {img.map((len) => {
+                return (
+                    <iframe src={setImg[len]} width="100%" height="100%" />
+                )})}
             </Slider>
             <div className="social">
                 <p>작품선택<br/>
